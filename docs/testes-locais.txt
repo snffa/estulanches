@@ -1,0 +1,97 @@
+
+> estulanches@1.0.0 test
+> node --test tests/unit.test.js tests/integration.test.js
+
+TAP version 13
+# (node:554) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: health verifica banco e cardápio retorna produtos
+ok 1 - health verifica banco e cardápio retorna produtos
+  ---
+  duration_ms: 52.84137
+  type: 'test'
+  ...
+# Subtest: pedido persiste, calcula preço no servidor e acompanha sem expor nome
+ok 2 - pedido persiste, calcula preço no servidor e acompanha sem expor nome
+  ---
+  duration_ms: 13.730934
+  type: 'test'
+  ...
+# Subtest: admin exige credencial
+ok 3 - admin exige credencial
+  ---
+  duration_ms: 6.133973
+  type: 'test'
+  ...
+# Subtest: cria, edita e oculta item do cardápio
+ok 4 - cria, edita e oculta item do cardápio
+  ---
+  duration_ms: 21.073859
+  type: 'test'
+  ...
+# Subtest: fluxo administrativo altera status e rejeita salto indevido
+ok 5 - fluxo administrativo altera status e rejeita salto indevido
+  ---
+  duration_ms: 13.29624
+  type: 'test'
+  ...
+# Subtest: entrada inválida recebe 400 e rota não existente 404
+ok 6 - entrada inválida recebe 400 e rota não existente 404
+  ---
+  duration_ms: 6.68516
+  type: 'test'
+  ...
+# Subtest: pedido válido normaliza nome e ignora preço enviado
+ok 7 - pedido válido normaliza nome e ignora preço enviado
+  ---
+  duration_ms: 2.263135
+  type: 'test'
+  ...
+# Subtest: rejeita pedido vazio, quantidade negativa e IDs repetidos
+ok 8 - rejeita pedido vazio, quantidade negativa e IDs repetidos
+  ---
+  duration_ms: 0.774048
+  type: 'test'
+  ...
+# Subtest: calcula preço real em centavos
+ok 9 - calcula preço real em centavos
+  ---
+  duration_ms: 2.573695
+  type: 'test'
+  ...
+# Subtest: rejeita produto indisponível
+ok 10 - rejeita produto indisponível
+  ---
+  duration_ms: 0.555834
+  type: 'test'
+  ...
+# Subtest: valida item e rejeita preço fracionário
+ok 11 - valida item e rejeita preço fracionário
+  ---
+  duration_ms: 0.528704
+  type: 'test'
+  ...
+# Subtest: permite somente transições válidas
+ok 12 - permite somente transições válidas
+  ---
+  duration_ms: 0.27627
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 310.429732
+
+Verificações complementares (11/12/2026):
+- JavaScript: node --check em public/app.js e src/app.js — OK.
+- docker-compose.yml: análise sintática YAML com PyYAML — OK (não equivale a docker compose config).
+- API local /api/health: HTTP 200, status ok, database connected.
+- Criação de pedido local: 2 pães de queijo, total 900 centavos, status Recebido.
+- Reinicialização do servidor SQLite: o mesmo pedido foi recuperado com sucesso.
+- Navegador: navegação local bloqueada pela política do ambiente de execução; interface não verificada visualmente.
+- Docker, PostgreSQL e logs dos containers: não executados neste ambiente (Docker indisponível).

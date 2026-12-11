@@ -1,0 +1,10 @@
+import {openDatabase} from './db.js';
+import {createApp} from './app.js';
+const postgres=process.env.DB_MODE!=='sqlite';
+if(process.env.NODE_ENV==='production'&&!postgres)throw new Error('Produção exige PostgreSQL.');
+const token=process.env.ADMIN_TOKEN;
+if(!token||token.length<16||token.startsWith('troque-'))throw new Error('Configure ADMIN_TOKEN com uma senha própria de pelo menos 16 caracteres.');
+const db=await openDatabase({postgres,filename:process.env.SQLITE_FILE||'local.sqlite'});
+const server=createApp(db,{adminToken:token});
+server.listen(Number(process.env.PORT||8080),'0.0.0.0',()=>console.log(`EstuLanches 1.0.0 | porta ${process.env.PORT||8080} | banco ${postgres?'PostgreSQL':'SQLite local'} conectado`));
+for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(async()=>{await db.close();process.exit(0);}));
